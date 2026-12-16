@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+studio/node_modules/
+
+# Build outputs
+dist/
+studio/dist/
+studio/.sanity/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+studio/.env
+studio/.env.local
+
+# Editor & OS
+.DS_Store
+*.log
