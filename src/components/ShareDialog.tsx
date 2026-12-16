@@ -114,9 +114,9 @@ export function ShareDialog({ target, onClose }: ShareDialogProps) {
       className="share-dialog"
       {...({ closedby: 'any' } as Record<string, string>)}
     >
-      <div className="flex items-center justify-between border-b border-black/8 px-5 py-4">
+      <div className="flex items-center justify-between border-b border-[var(--dialog-border)] px-5 py-4">
         <div>
-          <h1 id={titleId} className="text-[16px] font-bold leading-snug text-black">
+          <h1 id={titleId} className="text-[16px] font-bold leading-snug text-[var(--dialog-text)]">
             {target?.subtitle || 'Share link'}
           </h1>
         </div>
@@ -124,7 +124,7 @@ export function ShareDialog({ target, onClose }: ShareDialogProps) {
           <button
             type="submit"
             aria-label="Close share dialog"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-black/60 transition hover:bg-black/8 hover:text-black focus-visible:outline-2 focus-visible:outline-black"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--dialog-text-muted)] transition hover:bg-[var(--dialog-secondary-hover)] hover:text-[var(--dialog-text)] focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
@@ -133,16 +133,16 @@ export function ShareDialog({ target, onClose }: ShareDialogProps) {
 
       {target ? (
         <div className="flex flex-col gap-3 p-5">
-          <div className="rounded-xl bg-[#eceef1] px-4 py-3">
-            <p className="text-[14px] font-semibold text-black">{target.title}</p>
-            <p className="mt-1 truncate text-[12px] text-black/60">{target.url}</p>
+          <div className="rounded-xl bg-[var(--dialog-surface)] px-4 py-3">
+            <p className="text-[14px] font-semibold text-[var(--dialog-text)]">{target.title}</p>
+            <p className="mt-1 truncate text-[12px] text-[var(--dialog-text-muted)]">{target.url}</p>
           </div>
 
           <button
             type="button"
             autoFocus
             onClick={handleCopy}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-black px-4 py-3 text-[14px] font-semibold text-white transition hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--dialog-primary-bg)] px-4 py-3 text-[14px] font-semibold text-[var(--dialog-primary-text)] transition hover:bg-[var(--dialog-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
           >
             {copied ? (
               <>
@@ -166,7 +166,7 @@ export function ShareDialog({ target, onClose }: ShareDialogProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl border border-black/12 bg-white px-4 py-2.5 text-[14px] font-medium text-black transition hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-black"
+              className="flex items-center justify-center gap-2 rounded-xl border border-[var(--dialog-border)] bg-[var(--dialog-secondary-bg)] px-4 py-2.5 text-[14px] font-medium text-[var(--dialog-text)] transition hover:bg-[var(--dialog-secondary-hover)] focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
             >
               <BrandWhatsAppIcon className="h-4 w-4" />
               <span>WhatsApp</span>
@@ -177,7 +177,7 @@ export function ShareDialog({ target, onClose }: ShareDialogProps) {
                 href={target.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl border border-black/12 bg-white px-4 py-2.5 text-[14px] font-medium text-black transition hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-black"
+                className="flex items-center justify-center gap-2 rounded-xl border border-[var(--dialog-border)] bg-[var(--dialog-secondary-bg)] px-4 py-2.5 text-[14px] font-medium text-[var(--dialog-text)] transition hover:bg-[var(--dialog-secondary-hover)] focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
               >
                 <ExternalLinkIcon className="h-4 w-4" />
                 <span>Open link</span>
@@ -186,7 +186,7 @@ export function ShareDialog({ target, onClose }: ShareDialogProps) {
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="flex items-center justify-center gap-2 rounded-xl border border-black/12 bg-white px-4 py-2.5 text-[14px] font-medium text-black transition hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-black"
+                className="flex items-center justify-center gap-2 rounded-xl border border-[var(--dialog-border)] bg-[var(--dialog-secondary-bg)] px-4 py-2.5 text-[14px] font-medium text-[var(--dialog-text)] transition hover:bg-[var(--dialog-secondary-hover)] focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
               >
                 <ShareOutIcon className="h-4 w-4" />
                 <span>More options</span>
@@ -198,7 +198,7 @@ export function ShareDialog({ target, onClose }: ShareDialogProps) {
             <button
               type="button"
               onClick={handleNativeShare}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-black/12 bg-white px-4 py-2.5 text-[14px] font-medium text-black transition hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-black"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--dialog-border)] bg-[var(--dialog-secondary-bg)] px-4 py-2.5 text-[14px] font-medium text-[var(--dialog-text)] transition hover:bg-[var(--dialog-secondary-hover)] focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
             >
               <ShareOutIcon className="h-4 w-4" />
               <span>More share options</span>

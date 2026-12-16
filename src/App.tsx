@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LinkCard } from './components/LinkCard';
 import { ProfileHeader } from './components/ProfileHeader';
 import { SectionHeader } from './components/SectionHeader';
@@ -16,18 +16,19 @@ export function App() {
     document.title = `${profile.title} | Official Links`;
   }, [profile.title]);
 
-  const themeStyle = {
-    '--profile-bg': profile.theme.backgroundColor,
-    '--button-style-background': profile.theme.buttonBackgroundColor,
-    '--button-style-text': profile.theme.buttonTextColor,
-    '--body-text': profile.theme.textColor,
-    '--button-style-radius': `${profile.theme.buttonRadius}px`,
-  } as CSSProperties;
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty('--profile-bg-light', profile.theme.backgroundColor);
+    root.setProperty('--button-bg-light', profile.theme.buttonBackgroundColor);
+    root.setProperty('--button-text-light', profile.theme.buttonTextColor);
+    root.setProperty('--body-text-light', profile.theme.textColor);
+    root.setProperty('--button-style-radius', `${profile.theme.buttonRadius}px`);
+  }, [profile.theme]);
 
   let seenHeader = false;
 
   return (
-    <div style={themeStyle} className="relative flex min-h-[100dvh] w-full flex-col overflow-x-hidden">
+    <div className="relative flex min-h-[100dvh] w-full flex-col overflow-x-hidden">
       {/* Desktop outer frame backdrop */}
       <div
         aria-hidden="true"

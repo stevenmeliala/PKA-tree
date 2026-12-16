@@ -16,7 +16,7 @@ export function LinkCard({ item, onShare }: LinkCardProps) {
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex min-h-16 w-full items-center justify-center rounded-[var(--button-style-radius)] px-16 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        className="flex min-h-16 w-full items-center justify-center rounded-[var(--button-style-radius)] px-16 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
       >
         {(hasImage || hasPresetIcon) && (
           <span
@@ -53,7 +53,7 @@ export function LinkCard({ item, onShare }: LinkCardProps) {
             subtitle: 'Share this link',
           })
         }
-        className="absolute right-3 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xl text-[var(--button-style-text)] opacity-50 transition hover:bg-black/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-black"
+        className="absolute right-3 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xl text-[var(--button-style-text)] opacity-50 transition hover:bg-[var(--action-hover)] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
       >
         <MoreDotsVerticalIcon />
       </button>

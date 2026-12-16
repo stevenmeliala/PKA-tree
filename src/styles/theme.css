@@ -1,23 +1,254 @@
 :root {
-  --profile-bg: #eceef1;
-  --desktop-frame-color: color-mix(in srgb, var(--profile-bg) 88%, black 12%);
-  --button-style-background: #ffffff;
-  --button-style-text: #000000;
-  --button-style-contrast-color: #000000;
+  color-scheme: light dark;
+
+  /* Raw light & dark color tokens */
+  --profile-bg-light: #eceef1;
+  --profile-bg-dark: #121417;
+
+  --desktop-frame-light: color-mix(in srgb, var(--profile-bg-light) 88%, black 12%);
+  --desktop-frame-dark: #090a0c;
+
+  --button-bg-light: #ffffff;
+  --button-bg-dark: #1e2228;
+
+  --button-text-light: #000000;
+  --button-text-dark: #f3f4f6;
+
+  --button-contrast-light: #000000;
+  --button-contrast-dark: #ffffff;
+
+  --button-border-light: transparent;
+  --button-border-dark: rgba(255, 255, 255, 0.08);
+
+  --body-text-light: #000000;
+  --body-text-dark: #f3f4f6;
+
+  --topbar-bg-light: color-mix(in srgb, rgba(255, 255, 255, 0.55), transparent 12%);
+  --topbar-bg-dark: rgba(30, 34, 40, 0.72);
+  --topbar-bg-hover-light: color-mix(in srgb, rgba(255, 255, 255, 0.78), transparent 6%);
+  --topbar-bg-hover-dark: rgba(44, 50, 58, 0.88);
+  --topbar-outline-light: rgba(255, 255, 255, 0.5);
+  --topbar-outline-dark: rgba(255, 255, 255, 0.14);
+
+  --sheet-shadow-light: 0 24px 32px 0 rgba(0, 0, 0, 0.15);
+  --sheet-shadow-dark: 0 24px 48px 0 rgba(0, 0, 0, 0.55);
+  --sheet-border-light: transparent;
+  --sheet-border-dark: rgba(255, 255, 255, 0.07);
+
+  --focus-ring-light: #000000;
+  --focus-ring-dark: #f3f4f6;
+  --action-hover-light: rgba(0, 0, 0, 0.1);
+  --action-hover-dark: rgba(255, 255, 255, 0.12);
+
+  /* Share dialog tokens */
+  --dialog-bg-light: #ffffff;
+  --dialog-bg-dark: #1b1f25;
+  --dialog-surface-light: #eceef1;
+  --dialog-surface-dark: #252a32;
+  --dialog-text-light: #000000;
+  --dialog-text-dark: #f3f4f6;
+  --dialog-text-muted-light: rgba(0, 0, 0, 0.6);
+  --dialog-text-muted-dark: rgba(243, 244, 246, 0.68);
+  --dialog-border-light: rgba(0, 0, 0, 0.1);
+  --dialog-border-dark: rgba(255, 255, 255, 0.12);
+  --dialog-primary-bg-light: #000000;
+  --dialog-primary-bg-dark: #f3f4f6;
+  --dialog-primary-text-light: #ffffff;
+  --dialog-primary-text-dark: #111316;
+  --dialog-primary-hover-light: rgba(0, 0, 0, 0.85);
+  --dialog-primary-hover-dark: rgba(243, 244, 246, 0.88);
+  --dialog-secondary-bg-light: #ffffff;
+  --dialog-secondary-bg-dark: #22272f;
+  --dialog-secondary-hover-light: rgba(0, 0, 0, 0.05);
+  --dialog-secondary-hover-dark: rgba(255, 255, 255, 0.08);
+  --dialog-backdrop-light: rgba(0, 0, 0, 0.45);
+  --dialog-backdrop-dark: rgba(0, 0, 0, 0.7);
+
+  /* Resolved semantic tokens (light default + prefers-color-scheme fallback + light-dark()) */
+  --profile-bg: var(--profile-bg-light);
+  --desktop-frame-color: var(--desktop-frame-light);
+  --button-style-background: var(--button-bg-light);
+  --button-style-text: var(--button-text-light);
+  --button-style-contrast-color: var(--button-contrast-light);
+  --button-border: var(--button-border-light);
+  --body-text: var(--body-text-light);
+  --topbar-bg: var(--topbar-bg-light);
+  --topbar-bg-hover: var(--topbar-bg-hover-light);
+  --topbar-outline: var(--topbar-outline-light);
+  --sheet-shadow: var(--sheet-shadow-light);
+  --sheet-border: var(--sheet-border-light);
+  --focus-ring: var(--focus-ring-light);
+  --action-hover: var(--action-hover-light);
+
+  --dialog-bg: var(--dialog-bg-light);
+  --dialog-surface: var(--dialog-surface-light);
+  --dialog-text: var(--dialog-text-light);
+  --dialog-text-muted: var(--dialog-text-muted-light);
+  --dialog-border: var(--dialog-border-light);
+  --dialog-primary-bg: var(--dialog-primary-bg-light);
+  --dialog-primary-text: var(--dialog-primary-text-light);
+  --dialog-primary-hover: var(--dialog-primary-hover-light);
+  --dialog-secondary-bg: var(--dialog-secondary-bg-light);
+  --dialog-secondary-hover: var(--dialog-secondary-hover-light);
+  --dialog-backdrop: var(--dialog-backdrop-light);
+
   --button-style-background-hover: color-mix(
     in srgb,
-    var(--button-style-background) 93%,
-    var(--button-style-contrast-color) 7%
+    var(--button-style-background) 92%,
+    var(--button-style-contrast-color) 8%
   );
   --button-style-radius: 8px;
   --button-style-inner-radius: min(
     var(--button-style-radius),
     max(4px, calc(var(--button-style-radius) - 8px))
   );
-  --body-text: #000000;
   --link-gap: 14px;
   --profile-container-width: 580px;
-  --topbar-bg: color-mix(in srgb, rgba(255, 255, 255, 0.55), transparent 12%);
+
+  /* Reflect explicit <meta name="color-scheme"> override back onto :root */
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+    --profile-bg: var(--profile-bg-dark);
+    --desktop-frame-color: var(--desktop-frame-dark);
+    --button-style-background: var(--button-bg-dark);
+    --button-style-text: var(--button-text-dark);
+    --button-style-contrast-color: var(--button-contrast-dark);
+    --button-border: var(--button-border-dark);
+    --body-text: var(--body-text-dark);
+    --topbar-bg: var(--topbar-bg-dark);
+    --topbar-bg-hover: var(--topbar-bg-hover-dark);
+    --topbar-outline: var(--topbar-outline-dark);
+    --sheet-shadow: var(--sheet-shadow-dark);
+    --sheet-border: var(--sheet-border-dark);
+    --focus-ring: var(--focus-ring-dark);
+    --action-hover: var(--action-hover-dark);
+
+    --dialog-bg: var(--dialog-bg-dark);
+    --dialog-surface: var(--dialog-surface-dark);
+    --dialog-text: var(--dialog-text-dark);
+    --dialog-text-muted: var(--dialog-text-muted-dark);
+    --dialog-border: var(--dialog-border-dark);
+    --dialog-primary-bg: var(--dialog-primary-bg-dark);
+    --dialog-primary-text: var(--dialog-primary-text-dark);
+    --dialog-primary-hover: var(--dialog-primary-hover-dark);
+    --dialog-secondary-bg: var(--dialog-secondary-bg-dark);
+    --dialog-secondary-hover: var(--dialog-secondary-hover-dark);
+    --dialog-backdrop: var(--dialog-backdrop-dark);
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+    --sheet-shadow: var(--sheet-shadow-light);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+    --profile-bg: var(--profile-bg-dark);
+    --desktop-frame-color: var(--desktop-frame-dark);
+    --button-style-background: var(--button-bg-dark);
+    --button-style-text: var(--button-text-dark);
+    --button-style-contrast-color: var(--button-contrast-dark);
+    --button-border: var(--button-border-dark);
+    --body-text: var(--body-text-dark);
+    --topbar-bg: var(--topbar-bg-dark);
+    --topbar-bg-hover: var(--topbar-bg-hover-dark);
+    --topbar-outline: var(--topbar-outline-dark);
+    --sheet-shadow: var(--sheet-shadow-dark);
+    --sheet-border: var(--sheet-border-dark);
+    --focus-ring: var(--focus-ring-dark);
+    --action-hover: var(--action-hover-dark);
+
+    --dialog-bg: var(--dialog-bg-dark);
+    --dialog-surface: var(--dialog-surface-dark);
+    --dialog-text: var(--dialog-text-dark);
+    --dialog-text-muted: var(--dialog-text-muted-dark);
+    --dialog-border: var(--dialog-border-dark);
+    --dialog-primary-bg: var(--dialog-primary-bg-dark);
+    --dialog-primary-text: var(--dialog-primary-text-dark);
+    --dialog-primary-hover: var(--dialog-primary-hover-dark);
+    --dialog-secondary-bg: var(--dialog-secondary-bg-dark);
+    --dialog-secondary-hover: var(--dialog-secondary-hover-dark);
+    --dialog-backdrop: var(--dialog-backdrop-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --profile-bg: light-dark(var(--profile-bg-light), var(--profile-bg-dark));
+    --desktop-frame-color: light-dark(var(--desktop-frame-light), var(--desktop-frame-dark));
+    --button-style-background: light-dark(var(--button-bg-light), var(--button-bg-dark));
+    --button-style-text: light-dark(var(--button-text-light), var(--button-text-dark));
+    --button-style-contrast-color: light-dark(
+      var(--button-contrast-light),
+      var(--button-contrast-dark)
+    );
+    --button-border: light-dark(var(--button-border-light), var(--button-border-dark));
+    --body-text: light-dark(var(--body-text-light), var(--body-text-dark));
+    --topbar-bg: light-dark(var(--topbar-bg-light), var(--topbar-bg-dark));
+    --topbar-bg-hover: light-dark(var(--topbar-bg-hover-light), var(--topbar-bg-hover-dark));
+    --topbar-outline: light-dark(var(--topbar-outline-light), var(--topbar-outline-dark));
+    --sheet-border: light-dark(var(--sheet-border-light), var(--sheet-border-dark));
+    --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
+    --action-hover: light-dark(var(--action-hover-light), var(--action-hover-dark));
+
+    --dialog-bg: light-dark(var(--dialog-bg-light), var(--dialog-bg-dark));
+    --dialog-surface: light-dark(var(--dialog-surface-light), var(--dialog-surface-dark));
+    --dialog-text: light-dark(var(--dialog-text-light), var(--dialog-text-dark));
+    --dialog-text-muted: light-dark(
+      var(--dialog-text-muted-light),
+      var(--dialog-text-muted-dark)
+    );
+    --dialog-border: light-dark(var(--dialog-border-light), var(--dialog-border-dark));
+    --dialog-primary-bg: light-dark(
+      var(--dialog-primary-bg-light),
+      var(--dialog-primary-bg-dark)
+    );
+    --dialog-primary-text: light-dark(
+      var(--dialog-primary-text-light),
+      var(--dialog-primary-text-dark)
+    );
+    --dialog-primary-hover: light-dark(
+      var(--dialog-primary-hover-light),
+      var(--dialog-primary-hover-dark)
+    );
+    --dialog-secondary-bg: light-dark(
+      var(--dialog-secondary-bg-light),
+      var(--dialog-secondary-bg-dark)
+    );
+    --dialog-secondary-hover: light-dark(
+      var(--dialog-secondary-hover-light),
+      var(--dialog-secondary-hover-dark)
+    );
+    --dialog-backdrop: light-dark(var(--dialog-backdrop-light), var(--dialog-backdrop-dark));
+  }
+}
+
+/* Non-color branching for the two-state theme toggle button */
+.theme-option-to-dark {
+  display: inline-flex;
+}
+
+.theme-option-to-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .theme-option-to-dark {
+    display: none;
+  }
+
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .theme-option-to-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-option-to-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-option-to-light {
+  display: inline-flex;
 }
 
 html {
@@ -55,21 +286,24 @@ html {
   .pka-profile-sheet {
     border-top-left-radius: 24px;
     border-top-right-radius: 24px;
-    box-shadow: 0 24px 32px 0 rgba(0, 0, 0, 0.15);
+    border-top: 1px solid var(--sheet-border);
+    border-left: 1px solid var(--sheet-border);
+    border-right: 1px solid var(--sheet-border);
+    box-shadow: var(--sheet-shadow);
   }
 }
 
 /* Frosted-glass topbar action pill */
 .topbar-share-btn {
   background: var(--topbar-bg);
-  backdrop-filter: blur(16px) brightness(1.3);
-  -webkit-backdrop-filter: blur(16px) brightness(1.3);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(16px) brightness(1.15);
+  -webkit-backdrop-filter: blur(16px) brightness(1.15);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   transition: transform 150ms ease, background-color 150ms ease;
 }
 
 .topbar-share-btn:hover {
-  background: color-mix(in srgb, rgba(255, 255, 255, 0.78), transparent 6%);
+  background: var(--topbar-bg-hover);
 }
 
 .topbar-share-btn:active {
@@ -81,11 +315,13 @@ html {
   container-type: inline-size;
   background: var(--button-style-background);
   color: var(--button-style-text);
+  border: 1px solid var(--button-border);
   border-radius: var(--button-style-radius);
   transition:
     transform 75ms ease,
     box-shadow 75ms ease,
-    background-color 75ms ease;
+    background-color 75ms ease,
+    border-color 75ms ease;
 }
 
 @media (pointer: fine) {
@@ -106,13 +342,13 @@ html {
 dialog.share-dialog {
   margin: auto;
   padding: 0;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--dialog-border);
   border-radius: 20px;
-  background: #ffffff;
-  color: #000000;
+  background: var(--dialog-bg);
+  color: var(--dialog-text);
   width: min(calc(100vw - 2rem), 420px);
   max-height: calc(100dvh - 2rem);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
   overflow: auto;
 }
 
@@ -128,7 +364,7 @@ dialog.share-dialog:modal {
 dialog.share-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--dialog-backdrop);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
