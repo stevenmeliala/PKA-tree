@@ -48,7 +48,7 @@ Fill in `VITE_SANITY_PROJECT_ID` in `.env` and `SANITY_STUDIO_PROJECT_ID` + `SAN
 npm --prefix studio install
 npm run sanity:seed
 ```
-This uploads the avatar and thumbnail assets and creates the `siteProfile` singleton plus all 11 ordered PKA USM headers and links.
+This uploads the avatar and thumbnail assets and creates the `siteProfile` singleton plus all ordered PKA USM headers and links.
 
 ### 5. Run Sanity Studio
 ```bash

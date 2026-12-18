@@ -18,21 +18,6 @@ export const DEFAULT_PROFILE: SiteProfile = {
 
 export const DEFAULT_ITEMS: LinkItem[] = [
   {
-    id: 'link-01',
-    itemType: 'header',
-    title: 'Blessings! ❤️‍🔥',
-    iconType: 'none',
-    order: 1,
-  },
-  {
-    id: 'link-02',
-    itemType: 'link',
-    title: 'The Greatest Blessing (2026 PKA Christmas Celebration)',
-    url: 'https://forms.gle/zDzGBmtmaJm2zL1y9',
-    iconType: 'none',
-    order: 2,
-  },
-  {
     id: 'link-03',
     itemType: 'header',
     title: 'Official Platform',
